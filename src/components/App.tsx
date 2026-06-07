@@ -293,6 +293,7 @@ export const App: React.FC<AppProps> = ({ filePath }) => {
         setShowExportConfirm(true);
       }
       updateTree();
+      return;
     }
 
     if (input === 'n' && state.searchResults.length > 0) {

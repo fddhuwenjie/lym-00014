@@ -120,11 +120,18 @@ export function evaluateJsonPath(treeState: TreeState, jsonPath: string): Search
   return results;
 }
 
+function hasWildcard(patternParts: string[]): boolean {
+  for (const p of patternParts) {
+    if (p === '*' || p === '[*]') return true;
+  }
+  return false;
+}
+
 function matchesPathPattern(nodePath: string, patternParts: string[]): boolean {
   const nodeParts = parsePath(nodePath);
 
   if (patternParts.length === 0) return nodePath === '';
-  if (patternParts.includes('*')) {
+  if (hasWildcard(patternParts)) {
     return matchesWildcard(nodeParts, patternParts);
   }
   if (patternParts.includes('..')) {
@@ -161,11 +168,18 @@ function parsePath(path: string): string[] {
   return parts;
 }
 
+function isArrayIndex(part: string): boolean {
+  return part.startsWith('[') && part.endsWith(']');
+}
+
 function matchesWildcard(nodeParts: string[], patternParts: string[]): boolean {
   if (nodeParts.length !== patternParts.length) return false;
   for (let i = 0; i < patternParts.length; i++) {
-    if (patternParts[i] === '*') continue;
-    if (patternParts[i] !== nodeParts[i]) return false;
+    const pattern = patternParts[i];
+    const node = nodeParts[i];
+    if (pattern === '*') continue;
+    if (pattern === '[*]' && isArrayIndex(node)) continue;
+    if (pattern !== node) return false;
   }
   return true;
 }

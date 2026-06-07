@@ -165,19 +165,12 @@ export function handleKeyNavigation(
     case 'f':
     case 'F':
       return { handled: true, toggleFilter: true };
-    case 'e':
-    case 'E': {
+    case 'e': {
       const current = visible[treeState.selectedIndex];
       if (current) {
         return { handled: true, exportNode: current, statusMessage: `Exporting: ${current.path || '<root>'}` };
       }
       return { handled: true };
-    }
-    case 'n': {
-      return { handled: true, statusMessage: 'Next search result (use in search mode)' };
-    }
-    case 'N': {
-      return { handled: true, statusMessage: 'Previous search result (use in search mode)' };
     }
     default:
       return { handled: false };
