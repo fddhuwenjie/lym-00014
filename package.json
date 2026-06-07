@@ -1,0 +1,29 @@
+{
+  "name": "json-nav",
+  "version": "1.0.0",
+  "description": "A powerful terminal JSON browser with tree view, vim navigation, search and filtering",
+  "main": "dist/index.js",
+  "bin": {
+    "json-nav": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "ts-node src/index.tsx",
+    "dev": "ts-node src/index.tsx examples/sample.json",
+    "demo": "ts-node src/index.tsx examples/large-sample.json"
+  },
+  "keywords": ["json", "cli", "terminal", "viewer", "browser", "tree"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ink": "^3.2.0",
+    "react": "^17.0.2",
+    "chalk": "^4.1.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.1"
+  }
+}
