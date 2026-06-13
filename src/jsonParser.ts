@@ -21,7 +21,7 @@ function generateId(): string {
   return `node_${++nodeIdCounter}`;
 }
 
-function buildTree(
+export function buildTree(
   value: JsonValue,
   key: string,
   path: string,

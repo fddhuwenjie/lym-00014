@@ -1,0 +1,245 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "sample-schema.json",
+  "title": "Company Data Schema",
+  "description": "Schema for company organizational data",
+  "type": "object",
+  "required": ["company", "metadata"],
+  "additionalProperties": false,
+  "properties": {
+    "company": {
+      "type": "object",
+      "required": ["name", "founded", "isPublic", "headquarters", "departments", "products", "employees"],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "founded": {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2100
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        },
+        "headquarters": {
+          "type": "object",
+          "required": ["city", "state", "country"],
+          "properties": {
+            "city": { "type": "string" },
+            "state": { "type": "string" },
+            "country": { "type": "string" },
+            "coordinates": {
+              "type": "object",
+              "properties": {
+                "lat": { "type": "number" },
+                "lng": { "type": "number" }
+              },
+              "required": ["lat", "lng"]
+            }
+          }
+        },
+        "departments": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "headcount", "budget"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "headcount": { "type": "integer", "minimum": 0 },
+              "budget": { "type": "integer", "minimum": 0 },
+              "manager": { "type": "string" },
+              "teams": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": { "type": "string" },
+                    "members": { "type": "integer", "minimum": 0 },
+                    "stack": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "type", "price", "isActive"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "type": {
+                "type": "string",
+                "enum": ["SaaS", "Desktop", "Enterprise", "Mobile"]
+              },
+              "price": {
+                "type": ["number", "null"],
+                "minimum": 0
+              },
+              "isActive": { "type": "boolean" },
+              "features": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "customers": { "type": "integer", "minimum": 0 },
+              "rating": { "type": "number", "minimum": 0, "maximum": 5 },
+              "launchDate": {
+                "type": "string",
+                "format": "date"
+              },
+              "tags": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            }
+          }
+        },
+        "financials": {
+          "type": "object",
+          "properties": {
+            "revenue": {
+              "type": "object",
+              "patternProperties": {
+                "^\\d{4}$": { "type": "integer", "minimum": 0 }
+              },
+              "additionalProperties": false
+            },
+            "expenses": {
+              "type": "object",
+              "patternProperties": {
+                "^\\d{4}$": { "type": "integer", "minimum": 0 }
+              },
+              "additionalProperties": false
+            },
+            "profit_margins": {
+              "type": "object",
+              "patternProperties": {
+                "^\\d{4}$": { "type": "number", "minimum": 0, "maximum": 1 }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "employees": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "name", "position", "department", "salary", "hireDate", "isManager"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "position": { "type": "string" },
+              "department": { "type": "string" },
+              "salary": { "type": "integer", "minimum": 0 },
+              "hireDate": {
+                "type": "string",
+                "format": "date"
+              },
+              "skills": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "isManager": { "type": "boolean" }
+            }
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "monthlyActiveUsers": { "type": "integer", "minimum": 0 },
+            "dailyActiveUsers": { "type": "integer", "minimum": 0 },
+            "avgSessionDuration": { "type": "number", "minimum": 0 },
+            "churnRate": { "type": "number", "minimum": 0, "maximum": 1 },
+            "customerLifetimeValue": { "type": "number", "minimum": 0 },
+            "customerAcquisitionCost": { "type": "number", "minimum": 0 },
+            "netPromoterScore": { "type": "integer", "minimum": -100, "maximum": 100 },
+            "serverUptime": { "type": "number", "minimum": 0, "maximum": 1 },
+            "apiLatencyMs": { "type": "integer", "minimum": 0 },
+            "supportTicketBacklog": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "notifications": {
+              "type": "object",
+              "properties": {
+                "email": { "type": "boolean" },
+                "push": { "type": "boolean" },
+                "sms": { "type": "boolean" },
+                "slack": { "type": "boolean" }
+              }
+            },
+            "privacy": {
+              "type": "object",
+              "properties": {
+                "dataRetentionDays": { "type": "integer", "minimum": 0 },
+                "gdprCompliant": { "type": "boolean" },
+                "ccpaCompliant": { "type": "boolean" },
+                "thirdPartyDataSharing": { "type": "boolean" }
+              }
+            },
+            "featureFlags": {
+              "type": "object",
+              "properties": {
+                "newDashboard": { "type": "boolean" },
+                "betaAnalytics": { "type": "boolean" },
+                "experimentalAI": { "type": "boolean" },
+                "multiLanguageSupport": { "type": "boolean" }
+              }
+            }
+          }
+        },
+        "recentEvents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["timestamp", "type", "description"],
+            "properties": {
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "type": { "type": "string" },
+              "description": { "type": "string" },
+              "severity": {
+                "type": "string",
+                "enum": ["info", "warning", "error", "critical"]
+              },
+              "resolved": { "type": "boolean" },
+              "resolutionTime": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["schemaVersion", "lastUpdated", "dataSource", "recordCount"],
+      "properties": {
+        "schemaVersion": { "type": "string" },
+        "lastUpdated": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "dataSource": { "type": "string" },
+        "recordCount": { "type": "integer", "minimum": 0 },
+        "compression": { "type": ["string", "null"] },
+        "checksum": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "company": {
+    "name": "TechVision Inc.",
+    "founded": 2015,
+    "isPublic": "yes",
+    "description": "A leading technology company specializing in AI and cloud solutions",
+    "headquarters": {
+      "city": "San Francisco",
+      "state": "California",
+      "country": "USA",
+      "coordinates": {
+        "lat": 37.7749,
+        "lng": -122.4194
+      }
+    },
+    "departments": [
+      {
+        "id": "dept_001",
+        "name": "Engineering",
+        "headcount": 250,
+        "budget": 25000000,
+        "manager": "Sarah Chen",
+        "teams": [
+          {
+            "name": "Frontend",
+            "members": 45,
+            "stack": ["React", "TypeScript", "Next.js", "Tailwind CSS"]
+          },
+          {
+            "name": "Backend",
+            "members": 60,
+            "stack": ["Node.js", "Python", "Go", "PostgreSQL", "Redis"]
+          },
+          {
+            "name": "DevOps",
+            "members": 25,
+            "stack": ["Kubernetes", "Docker", "AWS", "Terraform"]
+          },
+          {
+            "name": "AI/ML",
+            "members": 35,
+            "stack": ["PyTorch", "TensorFlow", "Scikit-learn"]
+          }
+        ]
+      },
+      {
+        "id": "dept_002",
+        "name": "Product",
+        "headcount": 45,
+        "budget": 5000000,
+        "manager": "Marcus Johnson",
+        "teams": [
+          {
+            "name": "Product Management",
+            "members": 15,
+            "focus": "User experience and roadmap"
+          },
+          {
+            "name": "Design",
+            "members": 20,
+            "focus": "UI/UX design and prototyping"
+          },
+          {
+            "name": "Research",
+            "members": 10,
+            "focus": "Market research and user testing"
+          }
+        ]
+      }
+    ],
+    "products": [
+      {
+        "id": "prod_001",
+        "name": "CloudAI Platform",
+        "type": "SaaS",
+        "price": 999,
+        "isActive": true,
+        "features": [
+          "Machine Learning as a Service",
+          "AutoML capabilities",
+          "Model deployment and monitoring",
+          "Data preprocessing tools"
+        ],
+        "customers": 1250,
+        "rating": 4.7,
+        "launchDate": "2020-03-15",
+        "tags": ["AI", "Cloud", "Machine Learning", "MLOps"]
+      },
+      {
+        "id": "prod_002",
+        "name": "DataViz Pro",
+        "type": "Desktop",
+        "price": 299,
+        "isActive": true,
+        "features": [
+          "Interactive dashboards",
+          "Real-time data streaming",
+          "Custom chart builder",
+          "Export to multiple formats"
+        ],
+        "customers": 8900,
+        "rating": 4.5,
+        "launchDate": "2019-08-01",
+        "tags": ["Visualization", "Analytics", "Business Intelligence"]
+      },
+      {
+        "id": "prod_003",
+        "name": "SecureVault",
+        "type": "Enterprise",
+        "price": null,
+        "isActive": true,
+        "features": [
+          "End-to-end encryption",
+          "Role-based access control",
+          "Audit logging",
+          "Compliance certifications"
+        ],
+        "customers": 320,
+        "rating": 4.9,
+        "launchDate": "2021-01-20",
+        "tags": ["Security", "Encryption", "Compliance"]
+      },
+      {
+        "id": "prod_004",
+        "name": "MobileSync Pro",
+        "type": "Mobile",
+        "price": 49,
+        "isActive": true,
+        "features": [
+          "Cross-platform sync",
+          "Offline support",
+          "End-to-end encryption",
+          "Real-time collaboration"
+        ],
+        "customers": 25000,
+        "rating": 4.6,
+        "launchDate": "2024-01-10",
+        "tags": ["Mobile", "Sync", "Productivity"]
+      }
+    ],
+    "financials": {
+      "revenue": {
+        "2021": 45000000,
+        "2022": 68000000,
+        "2023": 92000000,
+        "2024": 150000000
+      },
+      "expenses": {
+        "2021": 38000000,
+        "2022": 55000000,
+        "2023": 72000000,
+        "2024": 95000000
+      },
+      "profit_margins": {
+        "2021": 0.156,
+        "2022": 0.191,
+        "2023": 0.217,
+        "2024": 0.367
+      }
+    },
+    "employees": [
+      {
+        "id": "emp_001",
+        "name": "Sarah Chen",
+        "position": "VP of Engineering",
+        "department": "Engineering",
+        "salary": 250000,
+        "hireDate": "2016-02-15",
+        "skills": ["JavaScript", "Python", "System Design", "Team Leadership"],
+        "isManager": true
+      },
+      {
+        "id": "emp_002",
+        "name": "Marcus Johnson",
+        "position": "VP of Product",
+        "department": "Product",
+        "salary": 230000,
+        "hireDate": "2017-06-01",
+        "skills": ["Product Strategy", "UX Design", "Agile", "User Research"],
+        "isManager": true
+      },
+      {
+        "id": "emp_004",
+        "name": "David Kim",
+        "position": "Senior Software Engineer",
+        "department": "Engineering",
+        "salary": 180000,
+        "hireDate": "2019-11-05",
+        "skills": ["TypeScript", "React", "GraphQL", "AWS"],
+        "isManager": false
+      },
+      {
+        "id": "emp_005",
+        "name": "Lisa Wang",
+        "position": "Data Scientist",
+        "department": "Engineering",
+        "salary": 165000,
+        "hireDate": "2020-04-12",
+        "skills": ["Python", "TensorFlow", "Statistics", "SQL"],
+        "isManager": false
+      },
+      {
+        "id": "emp_006",
+        "name": "Alex Turner",
+        "position": "Mobile Developer",
+        "department": "Engineering",
+        "salary": 170000,
+        "hireDate": "2023-03-01",
+        "skills": ["React Native", "Swift", "Kotlin", "Firebase"],
+        "isManager": false
+      }
+    ],
+    "metrics": {
+      "monthlyActiveUsers": 250000,
+      "dailyActiveUsers": 85000,
+      "avgSessionDuration": 14.5,
+      "churnRate": 0.025,
+      "customerLifetimeValue": 15000,
+      "customerAcquisitionCost": 2500,
+      "netPromoterScore": 72,
+      "serverUptime": 0.9999,
+      "apiLatencyMs": 45,
+      "supportTicketBacklog": 23
+    },
+    "settings": {
+      "notifications": {
+        "email": true,
+        "push": true,
+        "sms": false,
+        "slack": true
+      },
+      "privacy": {
+        "dataRetentionDays": 90,
+        "gdprCompliant": true,
+        "ccpaCompliant": true,
+        "thirdPartyDataSharing": false
+      },
+      "featureFlags": {
+        "newDashboard": true,
+        "betaAnalytics": true,
+        "experimentalAI": false,
+        "multiLanguageSupport": true
+      }
+    },
+    "recentEvents": [
+      {
+        "timestamp": "2024-12-15T09:30:00Z",
+        "type": "product_launch",
+        "description": "CloudAI Platform v3.0 released with enhanced AutoML features",
+        "severity": "info"
+      },
+      {
+        "timestamp": "2024-12-10T14:45:00Z",
+        "type": "funding",
+        "description": "Series D funding round completed, raising $150M at $2B valuation",
+        "severity": "info"
+      },
+      {
+        "timestamp": "2024-12-08T02:15:00Z",
+        "type": "incident",
+        "description": "US-East region experienced 22 minutes of elevated latency",
+        "severity": "warning",
+        "resolved": true,
+        "resolutionTime": 34
+      },
+      {
+        "timestamp": "2024-12-01T00:00:00Z",
+        "type": "milestone",
+        "description": "Reached 250,000 monthly active users across all products",
+        "severity": "info"
+      },
+      {
+        "timestamp": "2024-12-18T10:00:00Z",
+        "type": "product_launch",
+        "description": "MobileSync Pro launched for iOS and Android",
+        "severity": "info"
+      }
+    ]
+  },
+  "metadata": {
+    "schemaVersion": "1.0",
+    "lastUpdated": "2024-12-18T23:59:59Z",
+    "dataSource": "internal_crm",
+    "recordCount": 54321,
+    "compression": null,
+    "checksum": "a1b2c3d4e5f678901234567890abcdef"
+  },
+  "newFeature": "This is a new top-level field added in the modified version"
+}

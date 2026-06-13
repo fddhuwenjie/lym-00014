@@ -1,13 +1,14 @@
 import React from 'react';
 import { Text } from 'ink';
 import chalk from 'chalk';
-import { TreeNode as TreeNodeType, NodeType } from '../types';
+import { TreeNode as TreeNodeType, NodeType, DiffStatus } from '../types';
 
 interface TreeNodeProps {
   node: TreeNodeType;
   isSelected: boolean;
   showLineNumbers: boolean;
   lineNumber: number;
+  side?: 'left' | 'right';
 }
 
 const typeColors: Record<NodeType, chalk.Chalk> = {
@@ -17,6 +18,20 @@ const typeColors: Record<NodeType, chalk.Chalk> = {
   number: chalk.yellow,
   boolean: chalk.blue,
   null: chalk.gray,
+};
+
+const diffStatusColors: Record<DiffStatus, chalk.Chalk> = {
+  added: chalk.green,
+  removed: chalk.red,
+  changed: chalk.yellow,
+  unchanged: chalk.gray,
+};
+
+const diffStatusLabels: Record<DiffStatus, string> = {
+  added: '+',
+  removed: '-',
+  changed: '~',
+  unchanged: ' ',
 };
 
 const typeLabels: Record<NodeType, string> = {
@@ -38,7 +53,7 @@ function formatValue(node: TreeNodeType): string {
       return `[${size} item${size !== 1 ? 's' : ''}]`;
     case 'string': {
       const str = value as string;
-      const maxLen = 80;
+      const maxLen = 60;
       const truncated = str.length > maxLen ? str.slice(0, maxLen) + '...' : str;
       return `"${truncated}"`;
     }
@@ -74,6 +89,7 @@ export const TreeNodeComponent: React.FC<TreeNodeProps> = ({
   isSelected,
   showLineNumbers,
   lineNumber,
+  side,
 }) => {
   const indent = renderIndent(node.depth, node);
   const typeColor = typeColors[node.type];
@@ -81,31 +97,45 @@ export const TreeNodeComponent: React.FC<TreeNodeProps> = ({
   const keyText = node.depth === 0 ? '<root>' : node.key;
   const valueText = formatValue(node);
 
+  let diffPrefix = '';
+  let diffColor: chalk.Chalk | undefined;
+  if (node.diffStatus) {
+    diffPrefix = diffStatusLabels[node.diffStatus] + ' ';
+    diffColor = diffStatusColors[node.diffStatus];
+  }
+
+  const hasSchemaError = !!node.schemaError;
+  const isModified = !!node.isModified;
+
   let content;
   if (node.type === 'object' || node.type === 'array') {
     content = (
       <>
-        <Text bold color={isSelected ? 'white' : 'yellow'}>{keyText}</Text>
+        <Text bold color={isSelected ? 'white' : hasSchemaError ? 'red' : 'yellow'}>
+          {keyText}
+        </Text>
         <Text> </Text>
         <Text color={isSelected ? 'white' : 'gray'}>:</Text>
         <Text> </Text>
         <Text color={isSelected ? 'white' : undefined}>
-          {typeColor(valueText)}
+          {diffColor ? diffColor(valueText) : typeColor(valueText)}
         </Text>
-        <Text color="gray"> {typeColor(typeLabel)}</Text>
+        <Text color="gray"> {diffColor ? diffColor(typeLabel) : typeColor(typeLabel)}</Text>
       </>
     );
   } else {
     content = (
       <>
-        <Text bold color={isSelected ? 'white' : 'yellow'}>{keyText}</Text>
+        <Text bold color={isSelected ? 'white' : hasSchemaError ? 'red' : 'yellow'}>
+          {keyText}
+        </Text>
         <Text> </Text>
         <Text color={isSelected ? 'white' : 'gray'}>:</Text>
         <Text> </Text>
         <Text color={isSelected ? 'white' : undefined}>
-          {typeColor(valueText)}
+          {diffColor ? diffColor(valueText) : typeColor(valueText)}
         </Text>
-        <Text color="gray"> {typeColor(typeLabel)}</Text>
+        <Text color="gray"> {diffColor ? diffColor(typeLabel) : typeColor(typeLabel)}</Text>
       </>
     );
   }
@@ -113,6 +143,19 @@ export const TreeNodeComponent: React.FC<TreeNodeProps> = ({
   let bgColor: string | undefined;
   if (node.isHighlighted) {
     bgColor = 'blackBright';
+  }
+  if (isModified && !isSelected) {
+    bgColor = bgColor || undefined;
+  }
+  if (hasSchemaError && !isSelected) {
+    bgColor = bgColor || undefined;
+  }
+  if (node.diffStatus === 'added' && !isSelected) {
+    bgColor = 'green';
+  } else if (node.diffStatus === 'removed' && !isSelected) {
+    bgColor = 'red';
+  } else if (node.diffStatus === 'changed' && !isSelected) {
+    bgColor = 'yellow';
   }
   if (isSelected) {
     bgColor = 'blue';
@@ -124,12 +167,25 @@ export const TreeNodeComponent: React.FC<TreeNodeProps> = ({
 
   const pathStr = chalk.gray(`  ${node.path || '/'}`);
 
+  let schemaErrorIndicator = '';
+  if (hasSchemaError) {
+    schemaErrorIndicator = chalk.red(' ⚠');
+  }
+
+  let modifiedIndicator = '';
+  if (isModified && !hasSchemaError) {
+    modifiedIndicator = chalk.yellow(' *');
+  }
+
   return (
     <Text backgroundColor={bgColor}>
       <Text>{lineNumStr}</Text>
+      <Text>{diffPrefix}</Text>
       <Text>{indent}</Text>
       {content}
       <Text>{pathStr}</Text>
+      <Text>{schemaErrorIndicator}</Text>
+      <Text>{modifiedIndicator}</Text>
     </Text>
   );
 };
